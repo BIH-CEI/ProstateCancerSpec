@@ -89,16 +89,17 @@ function renderBundle(bundle) {
     var microscopicGrouper = findObservationByCode(bundle, '22635-7');
     var diagnosticConclusionGrouper = findObservationByCode(bundle, '22637-3');
 
-    // Parse section.text.div
-    var sectionDiv = null;
+    // Parse section.text.div aller Sections (MII Patho 2027: eigene Section je Befundteil)
+    var parsedSections = {};
     var sections = composition.section || [];
     for (var i = 0; i < sections.length; i++) {
       if (sections[i].text && sections[i].text.div) {
-        sectionDiv = sections[i].text.div;
-        break;
+        var parsed = parseSectionDiv(sections[i].text.div);
+        for (var key in parsed) {
+          parsedSections[key] = parsed[key];
+        }
       }
     }
-    var parsedSections = parseSectionDiv(sectionDiv);
 
     var html = '';
 
