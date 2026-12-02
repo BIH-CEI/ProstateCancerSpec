@@ -60,7 +60,7 @@ jobs:
       - name: Build IG
         run: |
           chmod +x _build.sh
-          ./_build.sh -y
+          ./_build.sh -y -trust-template ./ig-template
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
